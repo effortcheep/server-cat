@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react"
-import { Slot, SplashScreen } from "expo-router"
-import { useFonts } from "@expo-google-fonts/space-grotesk"
+import { SplashScreen, Stack } from "expo-router"
+import { useFonts } from "@expo-google-fonts/livvic"
 import { KeyboardProvider } from "react-native-keyboard-controller"
 import { initialWindowMetrics, SafeAreaProvider } from "react-native-safe-area-context"
 
@@ -50,7 +50,14 @@ export default function Root() {
     <SafeAreaProvider initialMetrics={initialWindowMetrics}>
       <ThemeProvider>
         <KeyboardProvider>
-          <Slot />
+          <Stack>
+            <Stack.Protected guard={true}>
+              <Stack.Screen name="(tabs)" options={{ headerShown: false, animation: "none" }} />
+            </Stack.Protected>
+            <Stack.Protected guard={true}>
+              <Stack.Screen name="onboarding" options={{ headerShown: false, animation: "none" }} />
+            </Stack.Protected>
+          </Stack>
         </KeyboardProvider>
       </ThemeProvider>
     </SafeAreaProvider>

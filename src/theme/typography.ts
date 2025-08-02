@@ -3,29 +3,29 @@
 
 import { Platform } from "react-native"
 import {
-  SpaceGrotesk_300Light as spaceGroteskLight,
-  SpaceGrotesk_400Regular as spaceGroteskRegular,
-  SpaceGrotesk_500Medium as spaceGroteskMedium,
-  SpaceGrotesk_600SemiBold as spaceGroteskSemiBold,
-  SpaceGrotesk_700Bold as spaceGroteskBold,
-} from "@expo-google-fonts/space-grotesk"
+  Livvic_300Light as livvicLight,
+  Livvic_400Regular as livvicRegular,
+  Livvic_500Medium as livvicMedium,
+  Livvic_600SemiBold as livvicSemiBold,
+  Livvic_700Bold as livvicBold,
+} from "@expo-google-fonts/livvic"
 
 export const customFontsToLoad = {
-  spaceGroteskLight,
-  spaceGroteskRegular,
-  spaceGroteskMedium,
-  spaceGroteskSemiBold,
-  spaceGroteskBold,
+  livvicLight,
+  livvicRegular,
+  livvicMedium,
+  livvicSemiBold,
+  livvicBold,
 }
 
 const fonts = {
-  spaceGrotesk: {
+  livvic: {
     // Cross-platform Google font.
-    light: "spaceGroteskLight",
-    normal: "spaceGroteskRegular",
-    medium: "spaceGroteskMedium",
-    semiBold: "spaceGroteskSemiBold",
-    bold: "spaceGroteskBold",
+    light: "livvicLight",
+    normal: "livvicRegular",
+    medium: "livvicMedium",
+    semiBold: "livvicSemiBold",
+    bold: "livvicBold",
   },
   helveticaNeue: {
     // iOS only font.
@@ -59,7 +59,7 @@ export const typography = {
   /**
    * The primary font. Used in most places.
    */
-  primary: fonts.spaceGrotesk,
+  primary: fonts.livvic,
   /**
    * An alternate font used for perhaps titles and stuff.
    */

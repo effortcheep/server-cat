@@ -8,10 +8,12 @@ import {
   useMemo,
 } from "react"
 import { StyleProp, useColorScheme } from "react-native"
+import { StatusBar } from "expo-status-bar"
 import {
   DarkTheme as NavDarkTheme,
   DefaultTheme as NavDefaultTheme,
   Theme as NavTheme,
+  ThemeProvider as NavThemeProvider,
 } from "@react-navigation/native"
 import { useMMKVString } from "react-native-mmkv"
 
@@ -129,7 +131,12 @@ export const ThemeProvider: FC<PropsWithChildren<ThemeProviderProps>> = ({
     themed,
   }
 
-  return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>
+  return (
+    <ThemeContext.Provider value={value}>
+      <StatusBar style={themeContext === "dark" ? "light" : "dark"} />
+      <NavThemeProvider value={navigationTheme}>{children}</NavThemeProvider>
+    </ThemeContext.Provider>
+  )
 }
 
 /**
